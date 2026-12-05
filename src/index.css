@@ -1,0 +1,14 @@
+@import "tailwindcss";
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background: #030308;
+  color: #e8ecff;
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  overflow: hidden;
+}
+.mono {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+}
