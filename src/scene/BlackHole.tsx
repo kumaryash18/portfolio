@@ -13,9 +13,10 @@ export function BlackHoleBackdrop({ low, fit }: { low: boolean; fit: number }) {
       uLow: { value: low ? 1 : 0 },
       uFit: { value: fit },
       uZoom: { value: 1 },
+      uPixelSize: { value: 0.001 },
     }),
     [low],
-  ); // eslint-disable-line react-hooks/exhaustive-deps
+  );
   useFrame((s, dt) => {
     const u = mat.current.uniforms;
     u.uTime.value += dt;
@@ -23,6 +24,7 @@ export function BlackHoleBackdrop({ low, fit }: { low: boolean; fit: number }) {
     u.uMouse.value.lerp(s.pointer, Math.min(1, dt * 2));
     u.uZoom.value = 10 / s.camera.position.z;
     u.uFit.value = fit;
+    u.uPixelSize.value = fit / (u.uZoom.value * Math.max(s.size.height, 1));
   });
   return (
     <mesh frustumCulled={false} renderOrder={-1}>

@@ -5,7 +5,7 @@ import * as THREE from "three";
 import { BlackHoleBackdrop } from "./BlackHole";
 import { projects, type Project } from "../data/portfolioData";
 
-export const TILT = 0.28;
+const TILT = 0.28;
 const DEPTH = Math.sqrt(1 - TILT * TILT);
 const orbitPoint = (a: number, R: number): [number, number, number] => [
   Math.cos(a) * R,

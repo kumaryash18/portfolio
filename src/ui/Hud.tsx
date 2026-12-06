@@ -1,18 +1,15 @@
-import { Activity, ExternalLink, LayoutGrid, Orbit } from "lucide-react";
+import { Activity, LayoutGrid, Orbit } from "lucide-react";
 import { profile } from "../data/portfolioData";
 
 interface Props {
   indexOpen: boolean;
   onIndex: () => void;
-  onPanel: (p: "about" | "skills") => void;
 }
-const pill =
-  "mono rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs text-white/80 backdrop-blur transition hover:border-amber-300/60 hover:text-white";
 
 const seg = (on: boolean) =>
   `mono flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs transition ${on ? "bg-amber-300 font-semibold text-black" : "text-white/70 hover:text-white"}`;
 
-export function Hud({ indexOpen, onIndex, onPanel }: Props) {
+export function Hud({ indexOpen, onIndex }: Props) {
   return (
     <div className="pointer-events-none absolute inset-x-0 top-0 z-50 flex flex-col justify-between gap-3 p-4 sm:flex-row sm:p-6">
       <header>
@@ -46,20 +43,6 @@ export function Hud({ indexOpen, onIndex, onPanel }: Props) {
             <LayoutGrid size={13} /> Standard view
           </button>
         </div>
-        <button onClick={() => onPanel("about")} className={pill}>
-          About
-        </button>
-        <button onClick={() => onPanel("skills")} className={pill}>
-          Skills
-        </button>
-        <a
-          href={profile.linkedin}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={`${pill} flex items-center gap-1.5`}
-        >
-          <ExternalLink size={13} /> Contact
-        </a>
       </div>
     </div>
   );

@@ -3,7 +3,7 @@ import { Canvas } from "@react-three/fiber";
 import { Scene } from "./scene/Scene";
 import { Hud } from "./ui/Hud";
 import { CaseStudy } from "./ui/CaseStudy";
-import { InfoPanel, StandardIndex } from "./ui/Panels";
+import { StandardIndex } from "./ui/Panels";
 import { projects } from "./data/portfolioData";
 
 export default function App() {
@@ -11,7 +11,6 @@ export default function App() {
   const [selected, setSelected] = useState<string | null>(null);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [index, setIndex] = useState(false);
-  const [panel, setPanel] = useState<"about" | "skills" | null>(null);
 
   const isMobile = useMemo(() => matchMedia("(max-width: 768px)").matches, []);
   const low = useMemo(
@@ -61,24 +60,8 @@ export default function App() {
       <Hud
         indexOpen={index}
         onIndex={() => setIndex((v) => !v)}
-        onPanel={setPanel}
       />
       <StandardIndex open={index} onOpenProject={select} />
-      <InfoPanel which={panel} onClose={() => setPanel(null)} />
-      {isMobile && !index && (
-        <div className="absolute inset-x-0 bottom-0 z-20 flex gap-3 overflow-x-auto p-4">
-          {projects.map((p) => (
-            <button
-              key={p.id}
-              onClick={() => select(p.id)}
-              className="mono min-w-44 shrink-0 rounded-lg border border-white/15 bg-[#050912]/80 p-3 text-left text-xs backdrop-blur"
-            >
-              <div className="font-semibold text-white">{p.title}</div>
-              <div className="text-amber-200/80">{p.role}</div>
-            </button>
-          ))}
-        </div>
-      )}
       <CaseStudy
         project={
           drawerOpen ? (projects.find((p) => p.id === selected) ?? null) : null

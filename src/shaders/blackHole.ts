@@ -5,7 +5,7 @@ void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.9999, 1.0); }`;
 export const fragmentShader = /* glsl */ `
 precision highp float;
 varying vec2 vUv;
-uniform float uTime, uAspect, uLow, uFit, uZoom;
+uniform float uTime, uAspect, uLow, uFit, uZoom, uPixelSize;
 uniform vec2 uMouse;
 const float RS = 0.1;
 const float TILT = 0.28;
@@ -23,7 +23,7 @@ vec3 stars(vec2 p){
     vec2 id = floor(q), g = fract(q)-.5;
     float h = hash(id+float(l));
     float d = length(g-(vec2(hash(id+3.1),hash(id+7.7))-.5)*.6);
-    float b = smoothstep(.07,0.,d)*step(.84,h)*(.55+.45*sin(uTime*(1.+h*3.)+h*40.));
+    float b = (1.-smoothstep(.015,.095,d))*step(.84,h)*(.55+.45*sin(uTime*(1.+h*3.)+h*40.));
     c += b*mix(vec3(.7,.8,1.),vec3(1.,.85,.7),hash(id+9.));
   }
   return c;
@@ -51,25 +51,29 @@ void main(){
   float dR = (r - RS*1.04)/RS;
 
   // Lensed far side of the disk: hugs the shadow, bright over the top, thinner underneath
-  float arcw = smoothstep(-.1,.5,p.y/RS) + .45*smoothstep(.2,-.6,p.y/RS);
-  float an = fbm(vec2(ang*3.+uTime*.2, r*60.-uTime*.8));
+  float arcw = smoothstep(-.1,.5,p.y/RS) + .45*(1.-smoothstep(-.6,.2,p.y/RS));
+  float farPhase = ang*3.+uTime*.2;
+  float an = fbm(vec2(r*60.+cos(farPhase)*3., sin(farPhase)*3.-uTime*.8));
   float inner = smoothstep(-.02,.05,dR);
   col += diskCol(dop, inner*arcw*(exp(-dR*1.8)*1.5 + .25*exp(-dR*.6)*smoothstep(-.1,.5,p.y/RS))*(.6+an*1.1));
 
   // event horizon, soft halo, two-layer photon ring
-  col *= smoothstep(RS*.985,RS,r);
+  float aa = max(uPixelSize, .0005);
+  col *= smoothstep(RS-aa,RS+aa,r);
   vec3 tint = mix(vec3(1.,.5,.22),vec3(1.,.9,.72),dop);
   col += tint*.07*exp(-max(r-RS,0.)*11.)*smoothstep(RS*.98,RS*1.04,r);
   float rr = r-RS*1.02;
-  col += tint*(exp(-pow(rr/.0022,2.))*2.6 + exp(-pow(rr/.012,2.))*.45);
+  float ringWidth = max(.0022, aa*1.25);
+  col += tint*(exp(-pow(rr/ringWidth,2.))*2.6 + exp(-pow(rr/.012,2.))*.45);
 
   // main tilted accretion disk
   vec2 q = vec2(p.x,p.y/TILT);
   float rq = length(q), aq = atan(q.y,q.x);
-  float band = smoothstep(.12,.17,rq)*smoothstep(.52,.3,rq);
-  float sw = fbm(vec2(aq*3.+uTime*(.25/(rq*rq+.05)), rq*22.));
-  float grooves = .75+.5*noise(vec2(rq*170.,aq*.5));
-  float heat = band*(.3+1.4*sw)*grooves*(1.+1.1*smoothstep(.32,.14,rq));
+  float band = smoothstep(.12,.17,rq)*(1.-smoothstep(.3,.52,rq));
+  float diskPhase = aq*3.+uTime*(.25/(rq*rq+.05));
+  float sw = fbm(vec2(rq*22.+cos(diskPhase)*3., sin(diskPhase)*3.));
+  float grooves = .88+.24*noise(vec2(rq*170.+cos(aq)*.5, sin(aq)*.5));
+  float heat = band*(.3+1.4*sw)*grooves*(1.+1.1*(1.-smoothstep(.14,.32,rq)));
   float dq = clamp(.5+q.x/max(rq,.05)*.5,0.,1.);
   float mask = q.y>0. ? smoothstep(RS,RS*1.08,r) : 1.;
   col = col*(1.-clamp(heat*mask,0.,1.)) + diskCol(dq,heat)*mask;
