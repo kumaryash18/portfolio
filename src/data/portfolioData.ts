@@ -124,7 +124,7 @@ export const projects: Project[] = [
   },
 ];
 export const skills: Record<string, string[]> = {
-  Frontend: ["React", "JavaScript", "TypeScript", "Streamlit"],
+  Frontend: ["React", "JavaScript", "TypeScript"],
   Backend: [
     "Java",
     "Spring Boot",
