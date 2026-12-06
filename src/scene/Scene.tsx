@@ -67,20 +67,30 @@ function OrbitNode({
         points={ring}
         color={color}
         transparent
-        opacity={isH ? 0.95 : 0.22}
-        lineWidth={isH ? 1.6 : 1}
+        opacity={isH ? 0.8 : selected && !isS ? 0.09 : 0.2}
+        lineWidth={isH ? 1.8 : 1}
       />
       <group ref={g}>
-        <mesh>
-          <sphereGeometry args={[0.09, 20, 20]} />
-          <meshBasicMaterial color={color} />
-        </mesh>
-        <mesh>
-          <sphereGeometry args={[isH ? 0.26 : 0.18, 20, 20]} />
+        <mesh rotation={[Math.PI / 2.8, 0.15, 0]}>
+          <torusGeometry args={[0.2, isH ? 0.008 : 0.004, 8, 48]} />
           <meshBasicMaterial
             color={color}
             transparent
-            opacity={0.3}
+            opacity={isH ? 0.85 : 0.28}
+            blending={THREE.AdditiveBlending}
+            depthWrite={false}
+          />
+        </mesh>
+        <mesh>
+          <sphereGeometry args={[isH ? 0.105 : 0.085, 24, 24]} />
+          <meshBasicMaterial color={color} />
+        </mesh>
+        <mesh>
+          <sphereGeometry args={[isH ? 0.28 : 0.2, 24, 24]} />
+          <meshBasicMaterial
+            color={color}
+            transparent
+            opacity={isH ? 0.38 : 0.22}
             blending={THREE.AdditiveBlending}
             depthWrite={false}
           />
@@ -108,10 +118,22 @@ function OrbitNode({
         </mesh>
         {isH && !busy && (
           <Html center zIndexRange={[20, 0]} style={{ pointerEvents: "none" }}>
-            <div className="mono -translate-y-24 w-56 rounded-md border border-cyan-300/30 bg-[#050912]/80 p-3 text-xs shadow-[0_0_24px_rgba(120,220,255,.25)] backdrop-blur">
+            <div className="mono -translate-y-28 w-60 rounded-xl border border-white/10 bg-[#080b14]/90 p-3.5 text-xs shadow-[0_12px_40px_rgba(0,0,0,.45)] backdrop-blur-xl">
+              <div className="mb-2 flex items-center gap-2 text-[9px] tracking-[0.15em] text-white/40">
+                <span
+                  className="h-1.5 w-1.5 rounded-full"
+                  style={{
+                    backgroundColor: `hsl(${p.hue} 95% 70%)`,
+                    boxShadow: `0 0 10px hsl(${p.hue} 95% 65% / .8)`,
+                  }}
+                />
+                PROJECT SIGNAL
+              </div>
               <div className="text-sm font-semibold text-white">{p.title}</div>
-              <div className="text-amber-200/90">{p.role}</div>
-              <div className="mt-1 text-cyan-200/70">{p.stack.join(" · ")}</div>
+              <div className="mt-0.5 text-amber-200/80">{p.role}</div>
+              <div className="mt-2 max-w-52 text-[10px] leading-4 text-cyan-100/55">
+                {p.summary}
+              </div>
             </div>
           </Html>
         )}

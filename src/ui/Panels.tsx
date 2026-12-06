@@ -54,15 +54,41 @@ export function StandardIndex({
                   <button
                     key={p.id}
                     onClick={() => onOpenProject(p.id)}
-                    className="group min-w-0 rounded-xl border border-white/10 bg-white/[0.04] p-3 text-left transition duration-200 hover:-translate-y-0.5 hover:border-amber-300/50 hover:bg-white/[0.07] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300 sm:p-4"
+                    className="group min-w-0 rounded-2xl border border-white/[0.08] bg-gradient-to-br from-white/[0.055] to-white/[0.015] p-3 text-left shadow-[0_12px_40px_rgba(0,0,0,.12)] transition duration-300 hover:-translate-y-1 hover:border-white/20 hover:from-white/[0.09] hover:to-white/[0.025] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300 sm:p-4"
                   >
                     <div
-                      className="mb-3 h-20 rounded-lg border border-white/5 transition-colors group-hover:border-white/10 sm:h-28"
+                      aria-hidden="true"
+                      className="relative mb-4 h-24 overflow-hidden rounded-xl border border-white/[0.08] transition-colors group-hover:border-white/20 sm:h-32"
                       style={{
-                        background: `radial-gradient(circle at 30% 30%, hsl(${p.hue} 90% 60% / .8), transparent 65%), #0a0a1a`,
+                        background: `radial-gradient(circle at 70% 45%, hsl(${p.hue} 90% 60% / .3), transparent 32%), radial-gradient(circle at 20% 10%, hsl(${p.hue} 90% 55% / .17), transparent 60%), linear-gradient(135deg,#080a12,#101322)`,
                       }}
-                    />
-                    <div className="font-semibold leading-snug">{p.title}</div>
+                    >
+                      <div className="absolute inset-0 opacity-25 [background-image:linear-gradient(rgba(255,255,255,.08)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.08)_1px,transparent_1px)] [background-size:24px_24px]" />
+                      <div className="absolute -right-3 top-1/2 aspect-square w-28 -translate-y-1/2 rounded-full border border-white/10 transition-transform duration-500 group-hover:scale-110 sm:right-5 sm:w-32">
+                        <div className="absolute inset-[20%] rounded-full border border-white/10" />
+                        <div
+                          className="absolute inset-[40%] rounded-full border"
+                          style={{
+                            borderColor: `hsl(${p.hue} 90% 70% / .65)`,
+                            boxShadow: `0 0 20px hsl(${p.hue} 90% 60% / .3)`,
+                          }}
+                        />
+                        <span
+                          className="absolute left-[14%] top-[22%] h-1.5 w-1.5 rounded-full"
+                          style={{
+                            backgroundColor: `hsl(${p.hue} 95% 75%)`,
+                            boxShadow: `0 0 10px hsl(${p.hue} 95% 65% / .9)`,
+                          }}
+                        />
+                      </div>
+                      <span className="mono absolute bottom-3 left-3 text-[9px] tracking-[0.16em] text-white/40">
+                        {String(projects.indexOf(p) + 1).padStart(2, "0")}{" "}
+                        <span className="text-white/20">/</span> PROJECT
+                      </span>
+                    </div>
+                    <div className="font-semibold leading-snug tracking-tight text-white/90 transition-colors group-hover:text-white">
+                      {p.title}
+                    </div>
                     <div className="mono mt-1 text-[11px] text-amber-200/80 sm:text-xs">
                       {p.role}
                     </div>
