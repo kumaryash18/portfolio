@@ -13,6 +13,10 @@ export default function App() {
   const [index, setIndex] = useState(false);
 
   const isMobile = useMemo(() => matchMedia("(max-width: 768px)").matches, []);
+  const isMedium = useMemo(
+    () => matchMedia("(min-width: 769px) and (max-width: 1024px)").matches,
+    [],
+  );
   const low = useMemo(
     () =>
       isMobile ||
@@ -20,6 +24,11 @@ export default function App() {
       matchMedia("(prefers-reduced-motion: reduce)").matches,
     [isMobile],
   );
+  const dpr: [number, number] = low
+    ? [1, 1.5]
+    : isMedium
+      ? [1, 1.75]
+      : [1, 2];
 
   // The node spirals toward the horizon first, then the case study opens.
   useEffect(() => {
@@ -43,7 +52,7 @@ export default function App() {
         className={`absolute inset-0 transition-opacity duration-700 ${index ? "opacity-10" : "opacity-100"}`}
       >
         <Canvas
-          dpr={low ? [1, 1] : [1, 2]}
+          dpr={dpr}
           camera={{ position: [0, 0, 10], fov: 40 }}
           frameloop={index && !selected ? "never" : "always"}
           gl={{ antialias: false, powerPreference: "high-performance" }}

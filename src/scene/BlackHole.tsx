@@ -24,7 +24,10 @@ export function BlackHoleBackdrop({ low, fit }: { low: boolean; fit: number }) {
     u.uMouse.value.lerp(s.pointer, Math.min(1, dt * 2));
     u.uZoom.value = 10 / s.camera.position.z;
     u.uFit.value = fit;
-    u.uPixelSize.value = fit / (u.uZoom.value * Math.max(s.size.height, 1));
+    u.uPixelSize.value =
+      fit /
+      (u.uZoom.value *
+        Math.max(s.size.height * s.gl.getPixelRatio(), 1));
   });
   return (
     <mesh frustumCulled={false} renderOrder={-1}>
